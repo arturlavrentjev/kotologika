@@ -1,0 +1,129 @@
+.faq-section {
+  padding: clamp(72px, 6.2vw, 120px) max(40px, calc((100vw - 1680px) / 2));
+  background: #f4f3fb;
+}
+
+.faq-inner {
+  width: min(1680px, 100%);
+  margin-inline: auto;
+}
+
+.faq-section h2 {
+  margin-bottom: 48px;
+}
+
+.faq-section details {
+  background: #fff;
+  border: 1px solid #dce5f2;
+  border-radius: 24px;
+  margin-bottom: 18px;
+  padding: 26px 40px;
+}
+
+.faq-section summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.faq-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-section summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--blue);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.faq-section details[open] summary::after {
+  content: "×";
+  color: #8d9297;
+  font-size: 22px;
+}
+
+.faq-section details p {
+  max-width: 1060px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.faq-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 32px auto 0;
+  padding: 8px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  cursor: pointer;
+}
+
+.faq-toggle::after {
+  content: "⌃";
+  font-size: 20px;
+}
+
+.faq-toggle[aria-expanded="false"]::after {
+  content: "⌄";
+}
+
+/* Группы вопросов и списки в ответах */
+.faq-section .faq-group {
+  margin: 36px 0 18px;
+}
+
+.faq-section h2 + .faq-group {
+  margin-top: 0;
+}
+
+.faq-section details :is(ul, ol) {
+  max-width: 1060px;
+  margin-top: 12px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.faq-section details ul {
+  list-style: disc;
+}
+
+.faq-section details ol {
+  list-style: decimal;
+}
+
+.faq-section details :is(ul, ol) + p {
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  .faq-section .faq-group {
+    margin: 24px 0 12px;
+    font-size: 14px;
+  }
+
+  .faq-section details :is(ul, ol) {
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 1700px) {
+  .faq-section details :is(ul, ol) {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,30 @@
+/* Shared responsive layout containers */
+:root {
+  --container-max: 1712px;
+  --container-gutter: clamp(16px, 3.2vw, 40px);
+}
+
+.w.container,
+.container {
+  width: min(var(--container-max), calc(100% - (var(--container-gutter) * 2)));
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+/* The page background remains full-bleed; only its inner content is constrained. */
+.container-inner {
+  width: min(var(--container-max), calc(100% - (var(--container-gutter) * 2)));
+  margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  :root { --container-gutter: 20px; }
+}
+
+@media (max-width: 600px) {
+  :root { --container-gutter: 16px; }
+}
+
+@media (max-width: 360px) {
+  :root { --container-gutter: 14px; }
+}

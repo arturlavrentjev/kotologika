@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- 404 открывается по любому адресу, поэтому ссылки считаются от корня сайта -->
+    <base href="/">
+    <meta name="robots" content="noindex">
+    <title>Страница не найдена — Котологика</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/not-found.css">
+    <link rel="stylesheet" href="css/mobile-frames.css">
+</head>
+
+<body class="page-404">
+    <!-- @include shared/preloader.html -->
+    <!-- @include shared/header.html -->
+    <main class="not-found w container">
+        <img class="not-found-art" src="assets/Kot 7.png" alt="Грустный кот с отключённым проводом и цифрами 404">
+        <div class="not-found-copy">
+            <h1>Упс, что-то не работает</h1>
+            <p>К сожалению запрашиваемая вами страница не существует. <br>Возможно она была удалена или вы ввели
+                неправильный адрес.</p><a class="btn" href="index.html">На главную</a>
+        </div>
+    </main>
+    <!-- @include shared/request-modal.html -->
+    <!-- @include shared/footer.html -->
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/request-modal.js"></script>
+    <script type="module" src="js/animations.js"></script>
+</body>
+
+</html>

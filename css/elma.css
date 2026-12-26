@@ -1,0 +1,127 @@
+.two {
+  width: 100%;
+  max-width: none;
+  padding: clamp(72px, 5vw, 96px) max(40px, calc((100vw - 1720px) / 2));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 5vw, 96px);
+  align-items: center;
+  background: #fff;
+}
+
+.elma-section {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0;
+  background: linear-gradient(110deg, #f6f5fb 0%, #edf5f9 52%, #dceef8 100%);
+}
+
+.elma-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1720px, calc(100% - 80px));
+  min-height: 700px;
+  margin-inline: auto;
+  padding-block: 96px;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(48px, 6vw, 112px);
+  align-items: center;
+}
+
+.elma-copy {
+  max-width: 600px;
+}
+
+.elma-copy h2 {
+  margin-bottom: 24px;
+}
+
+.elma-copy p {
+  margin-bottom: 18px;
+}
+
+.elma-copy .btn {
+  margin-top: 16px;
+}
+
+.elma-visual {
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+}
+
+.elma-visual-orbits {
+  position: absolute;
+  z-index: 0;
+  top: -6.82vw;
+  left: 32.45vw;
+  width: min(58.03vw, 1114px);
+  height: min(56.15vw, 1078px);
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.elma-screens {
+  position: relative;
+  z-index: 1;
+  width: min(40vw, 760px);
+  aspect-ratio: 757 / 533;
+}
+
+.elma-screen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.elma-screen--back {
+  z-index: 0;
+  transform: translate(15%, -8%) scale(.94);
+}
+
+.elma-screen--middle {
+  z-index: 1;
+  transform: translate(7%, -4%) scale(.97);
+}
+
+.elma-screenshot {
+  z-index: 2;
+}
+
+.elma-pagination {
+  position: absolute;
+  z-index: 2;
+  top: 17.8vw;
+  left: 93.9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.elma-pagination button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #b7cbd8;
+  cursor: pointer;
+  transition: height .2s ease, background-color .2s ease;
+}
+
+.elma-pagination button[aria-pressed="true"] {
+  height: 26px;
+  background: var(--blue);
+}
+
+.elma-pagination button:focus-visible {
+  outline: 2px solid var(--blue-dark);
+  outline-offset: 3px;
+}
+

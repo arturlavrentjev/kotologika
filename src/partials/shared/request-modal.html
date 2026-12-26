@@ -1,0 +1,20 @@
+<dialog class="req" id="request-modal" aria-labelledby="req-title">
+    <button class="req-close" type="button" aria-label="Закрыть">×</button>
+    <div class="req-form-view">
+        <h2 id="req-title">Начать работать вместе</h2>
+        <p class="req-lead">Заполните заявку и мы свяжемся с вами.</p>
+        <form class="req-form">
+            <input type="hidden" name="solution">
+            <input name="name" autocomplete="name" placeholder="Имя" aria-label="Имя" required>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7(---) --- -- --" aria-label="Телефон" required>
+            <label class="req-consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных</span></label>
+            <button class="btn" type="submit">Обсудить проект</button>
+            <output aria-live="polite"></output>
+        </form>
+    </div>
+    <div class="req-success" hidden>
+        <h2 id="req-done" tabindex="-1">Заявка успешно отправлена!</h2>
+        <img src="assets/iconCheckmark.svg" alt="" width="240" height="240">
+        <p>В ближайшее время наш менеджер свяжется с вами и ответит на все ваши вопросы</p>
+    </div>
+</dialog>

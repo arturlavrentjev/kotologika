@@ -1,0 +1,176 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(260px, 1fr));
+  gap: 20px;
+  overflow-x: auto;
+  padding: 4px 4px 22px;
+  scrollbar-width: thin;
+}
+
+.row article {
+  min-height: 590px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  background: #fff;
+  padding: 22px;
+  gap: 14px;
+}
+
+#s1 article {
+  background: var(--sky);
+  text-align: center;
+}
+
+.service-icon {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  margin: 6px auto 2px;
+}
+
+#s1 .in {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  border-radius: 16px;
+  background: #f4f6fa;
+  padding: 22px;
+}
+
+#s1 ul {
+  flex: 1;
+  list-style: none;
+  padding: 0;
+}
+
+#s1 li {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 24px;
+  font-size: 14px;
+}
+
+#s1 li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.price {
+  color: var(--blue);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+#services.w,
+#solutions.w,
+#clients.w {
+  width: 100%;
+  max-width: none;
+  padding-inline: max(40px, calc((100vw - 1720px) / 2));
+}
+
+#services.w,
+#solutions.w {
+  background: #f5f4fc;
+}
+
+#clients.w {
+  background: #fff;
+}
+
+#services .section-heading,
+#solutions .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 52px;
+}
+
+#services h2,
+#solutions h2 {
+  margin: 0;
+  font-size: clamp(20px, 2.08vw, 40px);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.carousel-control {
+  width: 28px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.carousel-control svg {
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+#s1.row {
+  grid-template-columns: repeat(5, 438px);
+  gap: 40px;
+  padding: 0;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+#s1.row::-webkit-scrollbar {
+  display: none;
+}
+
+#s1 article {
+  position: relative;
+  height: 878px;
+  overflow: hidden;
+  border-radius: 30px;
+  padding: 120px 24px 24px;
+  scroll-snap-align: start;
+}
+
+.service-icon {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 140px;
+  height: 140px;
+  margin: 0;
+}
+
+#s1 .in {
+  border-radius: 20px;
+  background: #fff;
+  padding: 28px;
+}
+
+@media (min-width: 1800px) {
+  #services.w {
+    width: min(1712px, calc(100% - 80px));
+  }
+}
+
+.row .btn {
+  width: 100%;
+  margin-top: auto;
+  padding-inline: 18px;
+}
+

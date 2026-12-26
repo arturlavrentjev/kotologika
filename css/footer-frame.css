@@ -1,0 +1,120 @@
+.footer-column h3 {
+    margin: 0 0 30px;
+    font-size: 22px;
+    line-height: 26px;
+}
+
+.footer-column p,
+.footer-column a {
+    font-size: 16px;
+    line-height: 21px;
+}
+
+.footer-column p {
+    margin-bottom: 24px;
+    color: #0b0b0b;
+}
+
+.footer-column a {
+    color: #0b0b0b;
+}
+
+.footer-column a.footer-link,
+.footer-column a[href^="mailto:"],
+.footer-column a[href^="https://t.me"] {
+    color: #0074b0;
+    font-weight: 500;
+}
+
+.footer-nav a {
+    margin-bottom: 24px;
+}
+
+.footer-contact-block+.footer-contact-block {
+    margin-top: 23px;
+}
+
+.footer-contact-block p {
+    margin-bottom: 16px;
+    color: #999;
+}
+
+.footer-contact-block a {
+    margin-bottom: 7px;
+}
+
+.footer-brand p {
+    max-width: 280px;
+    font-size: 14px;
+    line-height: 21px;
+    color: #999;
+}
+
+.footer-bottom {
+    align-items: end;
+    min-height: 0;
+    padding-block: 21px 48px;
+    color: #4a5058;
+    font-size: 14px;
+    line-height: 21px;
+}
+
+.footer-bottom p:first-child {
+    max-width: 970px;
+}
+
+.footer-bottom a {
+    color: #0074b0;
+}
+
+@media (min-width: 761px) {
+    .footer-inner {
+        display: grid;
+        grid-template-columns: 508fr 452fr 345fr 407fr;
+        gap: 0;
+        min-height: 0;
+        align-items: start;
+        padding-block: 0 26px;
+    }
+
+    .footer-inner>.footer-column {
+        align-self: start;
+        margin: 0;
+        padding: 114px 0 0;
+        transform: none;
+    }
+
+    .footer-logo {
+        margin-bottom: 40px;
+    }
+
+    .footer-logo img {
+        width: 229px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+    .footer-inner {
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 24px;
+        padding-top: 32px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-inner>.footer-column {
+        padding-top: 32px;
+    }
+}
+
+.footer-nav a:last-child {
+    margin-bottom: 0;
+}
+
+@media (min-width: 761px) {
+    .footer-inner {
+        padding-bottom: 39px;
+    }
+}

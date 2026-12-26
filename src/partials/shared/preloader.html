@@ -1,0 +1,20 @@
+<div class="preloader" id="preloader" role="status" aria-label="Загрузка">
+    <img class="preloader-logo" src="assets/logo.svg" alt="">
+    <div class="preloader-bar"><span></span></div>
+</div>
+<!-- Стили и проверка прямо здесь, чтобы заставка появилась до загрузки основных CSS и JS -->
+<style>
+    .preloader { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; background: #f5f4fc;
+        /* страховка: если скрипт не загрузится, заставка исчезнет сама */
+        animation: preloader-failsafe .3s 6s forwards; }
+    .preloader-logo { width: min(46vw, 220px); height: auto; }
+    .preloader-bar { width: min(46vw, 220px); height: 4px; overflow: hidden; border-radius: 4px; background: #d5e3ef; }
+    .preloader-bar span { display: block; width: 100%; height: 100%; background: #0074b0; transform: scaleX(0); transform-origin: left; }
+    .preloader-seen .preloader { display: none; }
+    @keyframes preloader-failsafe { to { opacity: 0; visibility: hidden; } }
+</style>
+<noscript><style>.preloader { display: none; }</style></noscript>
+<script>
+    /* заставка показывается один раз за вкладку, а не при каждом переходе */
+    try { if (sessionStorage.getItem('kl-preloader')) document.documentElement.classList.add('preloader-seen'); } catch (e) {}
+</script>

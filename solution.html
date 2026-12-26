@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Решение — Котологика</title>
+    <meta name="description" content="Решения Котологики для автоматизации бизнеса на ELMA365">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/solutions-page.css">
+    <link rel="stylesheet" href="css/mobile-frames.css">
+</head>
+
+<body class="solution-screen">
+    <!-- @include shared/preloader.html -->
+    <!-- @include shared/header.html -->
+    <main class="solutions-page">
+        <nav class="breadcrumbs w container" aria-label="Хлебные крошки">
+            <ol>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="solutions.html">Решения</a></li>
+                <li aria-current="page" id="crumb-current"></li>
+            </ol>
+        </nav>
+        <article class="solution-view w container">
+            <div class="solution-view-hero"><picture><source id="solution-cover" media="(max-width: 760px)"><img id="solution-image" alt=""></picture></div>
+            <h1 id="solution-title"></h1>
+            <div class="solution-view-text" id="solution-body"></div>
+            <button class="btn solution-view-start" type="button" id="solution-request" data-request="">Начать работать</button>
+        </article>
+    </main>
+    <!-- @include shared/request-modal.html -->
+    <!-- @include shared/footer.html -->
+    <script type="module" src="js/solution-page.js"></script>
+    <script type="module" src="js/request-modal.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/animations.js"></script>
+</body>
+
+</html>
