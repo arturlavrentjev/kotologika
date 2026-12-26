@@ -37,6 +37,7 @@ function htmlPartials() {
 }
 
 export default defineConfig({
+  base: './',
   appType: 'mpa', // чтобы dev и preview отдавали 404, а не главную
   plugins: [htmlPartials()],
   build: {
