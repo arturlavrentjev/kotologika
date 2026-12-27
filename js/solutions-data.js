@@ -1,43 +1,41 @@
-// Обложки карточек каталога (с готовым фоном, как в макете)
-import cover1 from '../assets/Solutions 1.png';
-import cover2 from '../assets/Solutions 2.png';
-import cover3 from '../assets/Solutions 3.png';
-import cover4 from '../assets/Solutions 4.png';
-import cover5 from '../assets/Solutions 5.png';
-import cover6 from '../assets/Solutions 6.png';
-import cover7 from '../assets/Solutions 7.png';
-import cover8 from '../assets/Solutions 8.png';
-import cover9 from '../assets/Solutions 9.png';
-import solution1 from '../assets/solution 1.png';
-import solution2 from '../assets/solution 2.png';
-import solution3 from '../assets/solution 3.png';
-import solution4 from '../assets/solution 4.png';
-import solution5 from '../assets/solution 5.png';
-import solution6 from '../assets/solution 6.png';
-import solution7 from '../assets/solution 7.png';
-import solution8 from '../assets/solution 8.png';
-import solution9 from '../assets/solution 9.png';
 
-// Контент каталога и страниц решений. id попадает в адрес: solution.html?id=…
-// Контент хранится в одном источнике данных.
-import dealsHero from '../assets/deals-hero.png';
-import dealsCard from '../assets/deals-1.png';
-import dealsPlan from '../assets/deals-2.png';
+import cover1 from '../assets/Solutions 1.webp';
+import cover2 from '../assets/Solutions 2.webp';
+import cover3 from '../assets/Solutions 3.webp';
+import cover4 from '../assets/Solutions 4.webp';
+import cover5 from '../assets/Solutions 5.webp';
+import cover6 from '../assets/Solutions 6.webp';
+import cover7 from '../assets/Solutions 7.webp';
+import cover8 from '../assets/Solutions 8.webp';
+import cover9 from '../assets/Solutions 9.webp';
+import solution1 from '../assets/solution 1.webp';
+import solution2 from '../assets/solution 2.webp';
+import solution3 from '../assets/solution 3.webp';
+import solution4 from '../assets/solution 4.webp';
+import solution5 from '../assets/solution 5.webp';
+import solution6 from '../assets/solution 6.webp';
+import solution7 from '../assets/solution 7.webp';
+import solution8 from '../assets/solution 8.webp';
+import solution9 from '../assets/solution 9.webp';
+
+import dealsHero from '../assets/deals-hero.webp';
+import dealsCard from '../assets/deals-1.webp';
+import dealsPlan from '../assets/deals-2.webp';
 
 import { bodies } from './solutions-bodies.js';
 
-// Расширенное описание для окна на главной (пока есть только для сделок)
+
 const dealsBody = `
 <p>Одна сделка — одно окно: от первого контакта до отгрузки и закрывающих документов</p>
 <p>Платформа собирает все этапы сделки в едином рабочем месте менеджера. Оперативные и учётные данные живут вместе: переписка, спецификации, документы и статусы по производству и логистике открываются в реальном времени — без перехода между системами и без ручного переноса цифр. Правка в одном месте отражается во всех учётных системах, история версий и авторов правок не теряется.</p>
-<img src="${dealsCard}" alt="Карточка сделки: контрагент, условия, оплата и действия">
+<img src="${dealsCard}" alt="Карточка сделки: контрагент, условия, оплата и действия" loading="lazy" decoding="async">
 <p>Из карточки сделки в один клик запускаются три главных действия:</p>
 <ul>
 <li>Производственное задание. ТЗ уходит в цех с автоматически зафиксированными сроками — без писем, звонков и отдельного ввода в производственную систему.</li>
 <li>Корректировки и деталировки. Изменения вносятся в ту же карточку, каждая правка сохраняет версию, автора и дату. Ни одно изменение не исчезает в переписке.</li>
 <li>Отгрузка клиенту. Запускается из сделки, а не из отдельной системы; закрывающие документы формируются по данным, которые уже есть в карточке, — повторно их никто не вбивает.</li>
 </ul>
-<img src="${dealsPlan}" alt="План поставки: номенклатура, поставщики и статусы">
+<img src="${dealsPlan}" alt="План поставки: номенклатура, поставщики и статусы" loading="lazy" decoding="async">
 <p>Торговый движок на базе ELMA 365 даёт гибкие workflows под ваши бизнес-процессы, а не типовой конвейер. Интеграция с производством, логистикой и бухгалтерией сквозная: менеджер инициирует подпроцессы там же, где ведёт сделку, и не переключается между системами. Встроенная аналитика — сроки по этапам, загрузка отделов, узкие места — живёт внутри рабочего процесса, а не отдельным отчётом, который открывают, когда уже поздно.</p>`;
 
 export const items = [

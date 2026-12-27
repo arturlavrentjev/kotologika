@@ -52,3 +52,6 @@
         });
     }
 })();
+
+// Год в копирайте берётся из даты на устройстве; 2026 в разметке — запасной вариант без JS
+document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });

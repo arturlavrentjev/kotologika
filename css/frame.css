@@ -27,7 +27,7 @@
     gap: 41px 40px;
     grid-template-rows: 424px auto auto auto 124px;
     background:
-      url("../assets/Img grafik.png") calc(var(--x) + 625px) -680px / 1115px 948px no-repeat,
+      url("../assets/Img grafik.webp") calc(var(--x) + 625px) -680px / 1115px 948px no-repeat,
       linear-gradient(90deg, #f5f4fc 0, #f5f4fc 8%, #d3e2f2 50%, #7cb6d6 100%);
   }
   .about-mascot { position: static; }

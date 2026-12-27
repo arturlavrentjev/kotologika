@@ -12,6 +12,7 @@ document.querySelector('#s2').addEventListener('click', event => {
   $('h2').textContent = item.title;
   $('.preview-text').innerHTML = bodyHtml(item);
   dialog.showModal();
+  dialog.focus(); // иначе браузер обводит крестик рамкой фокуса сразу при открытии
   dialog.scrollTop = 0;
 });
 

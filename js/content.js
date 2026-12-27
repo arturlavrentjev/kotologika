@@ -1,15 +1,15 @@
-import iconServices1 from '../assets/iconServices 1.png';
-import iconServices2 from '../assets/iconServices 2.png';
-import iconServices3 from '../assets/iconServices 3.png';
-import iconServices4 from '../assets/iconServices 4.png';
-import solution1 from '../assets/Solutions 1.png';
-import solution3 from '../assets/Solutions 3.png';
-import solution4 from '../assets/Solutions 4.png';
-import solution5 from '../assets/Solutions 5.png';
-import solution6 from '../assets/Solutions 6.png';
-import solution7 from '../assets/Solutions 7.png';
-import solution8 from '../assets/Solutions 8.png';
-import solution9 from '../assets/Solutions 9.png';
+import iconServices1 from '../assets/iconServices 1.webp';
+import iconServices2 from '../assets/iconServices 2.webp';
+import iconServices3 from '../assets/iconServices 3.webp';
+import iconServices4 from '../assets/iconServices 4.webp';
+import solution1 from '../assets/Solutions 1.webp';
+import solution3 from '../assets/Solutions 3.webp';
+import solution4 from '../assets/Solutions 4.webp';
+import solution5 from '../assets/Solutions 5.webp';
+import solution6 from '../assets/Solutions 6.webp';
+import solution7 from '../assets/Solutions 7.webp';
+import solution8 from '../assets/Solutions 8.webp';
+import solution9 from '../assets/Solutions 9.webp';
 
 (() => {
     'use strict';
@@ -32,14 +32,14 @@ import solution9 from '../assets/Solutions 9.png';
 
     document.getElementById('s1').innerHTML = services.map(([title, description, listHeading, items, price], index) => `
         <article>
-            <img class="service-icon" src="${serviceIcons[index]}" alt="">
+            <img class="service-icon" src="${serviceIcons[index]}" alt="" width="140" height="140" loading="lazy" decoding="async">
             <h3>${title}</h3>
             <p>${description}</p>
             <div class="in">
                 <b>${listHeading}</b>
                 <ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>
                 <p class="price">от ${price} ₽</p>
-                <a class="btn" href="#contacts">Начать работать</a>
+                <button class="btn service-cta" data-request="Service: ${title}">Начать работать</button>
             </div>
         </article>
     `).join('');
@@ -58,7 +58,7 @@ import solution9 from '../assets/Solutions 9.png';
 
     document.getElementById('s2').innerHTML = solutions.map(([title, description, image], index) => `
         <article>
-            <div class="ph"><img src="${image}" alt="${title}"></div>
+            <div class="ph"><img src="${image}" alt="${title}" width="502" height="352" loading="lazy" decoding="async"></div>
             <h3>${title}</h3>
             <p>${description}</p>
             <button class="btn" type="button" data-solution="${index}" aria-haspopup="dialog">Подробнее</button>

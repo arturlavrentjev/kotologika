@@ -16,7 +16,7 @@ const showSuccess = done => {
 };
 
 document.addEventListener('click', event => {
-  const trigger = event.target.closest('.header-cta, .nav-cta, [data-request], .solutions-cta a[href*="#contacts"]');
+  const trigger = event.target.closest('.header-cta, .nav-cta, [data-request], .hero-cta, .preview-start, .service-cta, .elma-cta, .solutions-cta a[href*="#contacts"]');
   if (!trigger) return;
   event.preventDefault();
   showSuccess(false);

@@ -6,7 +6,7 @@ if (root) {
   root.innerHTML = items.map((item, index) => `
     <article class="solution-card">
       <div class="solution-card-image">
-        <img src="${item.cover}" alt="" loading="lazy">
+        <img src="${item.cover}" alt="" width="504" height="352" loading="lazy" decoding="async">
       </div>
       <div class="solution-card-body">
           <h3>${item.title}</h3><p>${nbsp(item.desc)}</p>

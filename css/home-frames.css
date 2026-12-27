@@ -1,0 +1,128 @@
+/* Hero по макетам: слайды одной высоты, кнопки прижаты к низу */
+.hero-title { font-weight: 400; }
+#top .hero-copy .btn,
+header .header-cta { font-weight: 400; }
+#top .hero-copy { max-height: none; }
+#top .hero-copy .btn { flex: none; margin-top: auto; }
+.hero-br { display: none; }
+
+@media (min-width: 1700px) {
+  header .nav__list { gap: 81px; }
+  header .header-cta { min-width: 208px; min-height: 60px; }
+}
+
+@media (min-width: 1101px) {
+  .hero-br { display: inline; }
+  header.container { position: relative; z-index: 3; }
+  /* картинка в макете заходит чуть выше начала секции */
+  #top { margin-top: -2.1vw; padding-top: 2.1vw; }
+  #top .hero-slide { min-height: 42.7vw; }
+  #top .hero-copy {
+    position: relative; z-index: 2;
+    height: 21.55vw; max-width: 42vw; margin-top: 7.35vw;
+  }
+  #top .hero-title { margin: 0; font-size: 2.65vw; line-height: 1.38; letter-spacing: 0; }
+  #top .hero-copy .btn {
+    width: max(240px, 17.4vw); min-width: 0;
+    min-height: max(48px, 3.45vw); font-size: clamp(14px, 1.04vw, 20px);
+  }
+  #top .hero { top: -2.1vw; left: 37.15vw; width: 47.1vw; height: 41.85vw; }
+  #top .hero-controls { top: 18.2vw; }
+  #top .hero-dots { gap: 16px; }
+  #top .hero-dot { width: 10px; height: 10px; flex-basis: 10px; }
+  #top .hero-dot.active { width: 12px; height: 26px; flex-basis: 26px; }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  #top .hero-title { min-height: calc(6 * 1.38em); margin: 0; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.38; }
+  #top .hero-copy { height: auto; min-width: 0; }
+  #top .hero-copy .btn { width: 100%; min-width: 0; margin-top: 32px; }
+}
+
+@media (max-width: 760px) {
+  #top .hero-slide { grid-template-rows: auto 1fr; align-content: stretch; }
+  #top .hero-copy { align-self: stretch; height: auto; }
+  #top .hero-title { max-width: none; margin-bottom: 44px; }
+  #top .hero-copy .btn { margin-top: auto; }
+  #top .hero-dots { gap: 14px; }
+}
+
+/* Карточка офиса по макету */
+.map-card-copy h3 { font-family: Inter, Arial, sans-serif; font-weight: 500; letter-spacing: 0; }
+.map-card-copy p:last-of-type { color: var(--blue); }
+.map-card-actions .btn { display: flex; align-items: center; justify-content: center; gap: 16px; font-weight: 400; }
+
+@media (min-width: 761px) {
+  .map-card-actions .btn::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .map-card-actions .btn.out::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='19' r='2.5'/%3E%3Ccircle cx='18' cy='5' r='2.5'/%3E%3Cpath d='M9 19h8a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='6' cy='19' r='2.5'/%3E%3Ccircle cx='18' cy='5' r='2.5'/%3E%3Cpath d='M9 19h8a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8'/%3E%3C/svg%3E");
+  }
+}
+
+@media (min-width: 1700px) {
+  #map .map-card { padding: 20px; }
+  #map .map-card-copy { padding: 21px 0 0; }
+  #map .map-card-copy h3 { margin: 0; font-size: 24px; line-height: 30px; }
+  #map .map-card-copy p { margin: 18px 0 0; font-size: 20px; line-height: 30px; }
+  #map .map-card-copy p:first-of-type { margin-top: 14px; }
+  #map .map-card-actions { margin-top: 57px; gap: 20px; }
+}
+
+/* Интеграции: без height:auto картинка растягивалась до высоты из атрибута (819px) */
+#integrations .integration-visual img { height: auto; }
+
+@media (max-width: 760px) {
+  #integrations .integration-copy h2 { margin-bottom: 25px; }
+  #integrations .integration-copy ul { padding-left: 28px; }
+  #integrations .integration-copy li,
+  #integrations .integration-copy > p { max-width: none; font-size: clamp(16px, 5vw, 18px); line-height: 22px; }
+  #integrations .integration-copy > p { margin-top: 0; }
+  #integrations .integration-visual { margin: 0; }
+  #integrations .integration-copy li,
+  #integrations .integration-copy > p { font-weight: 300; }
+  #integrations .integration-visual img { display: block; width: 100%; max-height: none; margin: 0; }
+}
+
+/* ELMA365: та же причина, орбиты чуть искажались между 761 и 1699px */
+@media (max-width: 1699px) {
+  #elma .elma-visual-orbits { height: auto; aspect-ratio: 1115 / 948; }
+}
+
+/* ELMA365 и «О нас»: в макете один горизонтальный градиент на обе секции */
+@media (max-width: 760px) {
+  #elma.elma-section,
+  .about-section.w.container {
+    background: linear-gradient(90deg, #f7f6fc 0, #eef2fb 11%, #e4ecf7 28%, #d6e6f3 50%, #cce2f0 72%, #c4deed 100%);
+  }
+  #elma .elma-visual-orbits {
+    display: block; top: 30px; left: 42vw; width: 117vw; max-width: none; height: auto;
+  }
+  #elma .elma-copy p,
+  .about-section .about-copy > p { font-weight: 300; }
+  #elma .elma-cta { font-weight: 400; }
+  .about-section .about-copy h2 { font-weight: 500; }
+}
+
+/* Попап решения на телефоне по макету */
+.preview:focus { outline: none; }
+
+@media (max-width: 760px) {
+  .preview { width: min(560px, calc(100% - 32px)); max-width: calc(100% - 32px); background: #f5f4fc; }
+  .preview-close { width: 44px; height: 44px; margin: 0 0 -44px; font-size: 30px; }
+  .preview-hero { height: clamp(195px, 54vw, 320px); }
+  .preview-body { padding: 18px 16px 24px; font-size: 14px; font-weight: 300; line-height: 20px; }
+  .preview-body h2 { margin-bottom: 20px; font-size: 20px; font-weight: 500; line-height: 25px; text-align: left; }
+  .preview-text p, .preview-text ul { margin-bottom: 6px; }
+  .preview-text ul { padding-left: 21px; }
+  .preview-text img { margin: 12px 0 14px; padding: 6px; border-radius: 12px; background: #fff; }
+  .preview-text > :last-child { margin-bottom: 0; }
+  .preview-body .preview-start { width: 100%; min-height: 52px; margin-top: 28px; font-size: 16px; font-weight: 400; }
+}

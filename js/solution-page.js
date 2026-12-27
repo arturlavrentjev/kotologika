@@ -10,6 +10,8 @@ if (item) {
   $('#solution-title').textContent = item.heading || item.title;
   // у hero-картинки свой фон, остальные — прозрачные и лежат на голубой подложке
   $('#solution-image').src = item.hero || item.image;
+  $('#solution-image').decoding = 'async';
+  $('#solution-image').fetchPriority = 'high';
   $('#solution-image').alt = item.title;
   // пробелы в имени файла ломают srcset
   $('#solution-cover').srcset = item.cover.replace(/ /g, '%20');

@@ -136,7 +136,7 @@
     #services.w,
     #solutions.w,
     #clients.w {
-        padding: 32px 16px
+        padding: 32px 16px v 
     }
 
     #services .section-heading,
@@ -162,8 +162,8 @@
     }
 
     .service-icon {
-        top: 0;
-        left: 0;
+        top: -5px;
+        left: -5px;
         width: 56px;
         height: 56px
     }

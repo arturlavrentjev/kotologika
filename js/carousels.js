@@ -1,6 +1,6 @@
-import screenshot1 from '../assets/State=Screenshots 1.png';
-import screenshot2 from '../assets/State=Screenshots 2.png';
-import screenshot3 from '../assets/State=Screenshots 3.png';
+import screenshot1 from '../assets/State=Screenshots 1.webp';
+import screenshot2 from '../assets/State=Screenshots 2.webp';
+import screenshot3 from '../assets/State=Screenshots 3.webp';
 
 (() => {
     'use strict';

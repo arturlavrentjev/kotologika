@@ -61,6 +61,12 @@ footer {
   line-height: 1.55;
 }
 
+.footer-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .footer-link {
   display: inline-block !important;
 }

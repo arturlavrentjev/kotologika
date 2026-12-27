@@ -125,6 +125,17 @@ header {
   font-weight: 600;
 }
 
+.footer-nav a {
+  transition: color .2s ease, font-weight .2s ease;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.footer-nav a:hover {
+  color: var(--blue);
+  font-weight: 600;
+}
+
 .btn {
   min-height: 52px;
   display: inline-flex;

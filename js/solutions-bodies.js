@@ -1,9 +1,9 @@
 // Тексты страниц решений, перенесены с фреймов.
 // Разметка: строка — абзац, "- " — пункт списка, "1. " — нумерованный пункт,
-// **жирный**, [1] — скриншот assets/<id>-1.png, [1:40] — он же шириной 40%.
+// **жирный**, [1] — скриншот assets/<id>-1.webp, [1:40] — он же шириной 40%.
 import { nbsp } from './typography.js';
 
-const shots = import.meta.glob('../assets/*-[0-9].png', { eager: true, query: '?url', import: 'default' });
+const shots = import.meta.glob('../assets/*-[0-9].webp', { eager: true, query: '?url', import: 'default' });
 
 const texts = {
 certification: `
@@ -121,7 +121,7 @@ function render(id, source) {
     }
     close();
     html += shot
-      ? `<img src="${shots[`../assets/${id}-${shot[1]}.png`]}" alt="Интерфейс решения, экран ${shot[1]}" loading="lazy"${shot[2] ? ` style="--w:${shot[2]}%"` : ''}>`
+      ? `<img src="${shots[`../assets/${id}-${shot[1]}.webp`]}" alt="Интерфейс решения, экран ${shot[1]}" loading="lazy" decoding="async"${shot[2] ? ` style="--w:${shot[2]}%"` : ''}>`
       : `<p>${inline(line)}</p>`;
   }
   close();
