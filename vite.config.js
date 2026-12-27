@@ -11,7 +11,8 @@ const partialsRoot = resolve(projectRoot, 'src/partials');
 const htmlInputs = {
   index: resolve(projectRoot, 'index.html'),
   solutions: resolve(projectRoot, 'solutions.html'),
-  solution: resolve(projectRoot, 'solution.html')
+  solution: resolve(projectRoot, 'solution.html'),
+  error404: resolve(projectRoot, '404.html')
 };
 
 const includePattern = /<!--\s*@include\s+([a-zA-Z0-9_./-]+\.html)\s*-->/g;
