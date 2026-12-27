@@ -38,7 +38,7 @@ import solution9 from '../assets/Solutions 9.webp';
             <div class="in">
                 <b>${listHeading}</b>
                 <ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>
-                <p class="price">от ${price} <span class="currency">₽</span></p>
+                <p class="price">от ${price} ₽</p>
                 <button class="btn service-cta" data-request="Service: ${title}">Начать работать</button>
             </div>
         </article>

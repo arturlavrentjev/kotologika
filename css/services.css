@@ -67,13 +67,6 @@
   font-weight: 600;
 }
 
-.currency {
-  font-family: var(--font-family);
-  font-size: 23px;
-  font-weight: 600;
-  /* vertical-align: baseline; */
-}
-
 #services.w,
 #solutions.w,
 #clients.w {
@@ -180,3 +173,4 @@
   margin-top: auto;
   padding-inline: 18px;
 }
+
