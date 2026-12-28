@@ -8,18 +8,15 @@ import {
   sep
 } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import webp from './vite-plugin-webp.js';
+import modx from './vite-plugin-modx.js';
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 const partialsRoot = resolve(projectRoot, 'src/partials');
 
-// Домен сайта
-const SITE_URL = 'https://kotologika.ru';
-
 // Папка ресурсов
 const ASSET_PREFIX = 'assets/kotologika/assets/';
-const ASSET_URL = `${SITE_URL}/${ASSET_PREFIX}`;
 
 // HTML-страницы
 const htmlInputs = {
@@ -136,25 +133,6 @@ function assetFileName(assetInfo) {
 }
 
 // =====================================================
-// Обработка путей
-// =====================================================
-
-function modxPaths(enabled) {
-  return {
-    name: 'modx-paths',
-    apply: 'build',
-    enforce: 'post',
-
-    generateBundle(_, bundle) {
-      if (!enabled) return;
-
-      // Весь твой текущий код generateBundle
-      // оставляем без изменений
-    }
-  };
-}
-
-// =====================================================
 // Vite configuration
 // =====================================================
 
@@ -169,7 +147,10 @@ export default defineConfig(({ mode }) => {
     plugins: [
       htmlPartials(),
       webp(),
-      modxPaths(isModx)
+      isModx && modx({
+        env: loadEnv(mode, projectRoot, 'MODX_'),
+        assetPrefix: ASSET_PREFIX
+      })
     ],
 
     build: {

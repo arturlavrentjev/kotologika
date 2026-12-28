@@ -28,15 +28,13 @@
 
     matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
 
-    // Плавная прокрутка по якорям без изменения URL
+    // Переходы к разделам без «#» в ссылках и в адресе: раздел указан в data-scroll
+    const STORAGE_KEY = 'scrollTo';
     const normalizePath = path => path.replace(/index\.html$/, '');
-    const cleanUrl = () => history.replaceState(history.state, '', location.pathname + location.search);
-    const findTarget = hash => {
-        try {
-            return document.getElementById(decodeURIComponent(hash.slice(1)));
-        } catch {
-            return null;
-        }
+    const scrollToSection = (id, behavior) => {
+        const target = document.getElementById(id);
+        target?.scrollIntoView({ behavior, block: 'start' });
+        return Boolean(target);
     };
 
     // Слушаем на window: к этому моменту окно заявки уже могло отменить переход
@@ -44,32 +42,39 @@
         if (event.defaultPrevented || event.button !== 0
             || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-        const link = event.target.closest('a[href]');
-        if (!link || link.target === '_blank') return;
+        const link = event.target.closest('a[data-scroll]');
+        if (!link) return;
 
-        // Ловим и «#about», и «./#about», и «./index.html#about»
-        const url = new URL(link.href);
-        if (!url.hash || url.origin !== location.origin || url.search !== location.search
-            || normalizePath(url.pathname) !== normalizePath(location.pathname)) return;
+        const id = link.dataset.scroll;
+        const samePage = normalizePath(new URL(link.href).pathname) === normalizePath(location.pathname);
 
-        const target = findTarget(url.hash);
-        if (!target) return;
+        if (samePage && scrollToSection(id, 'smooth')) {
+            event.preventDefault();
+            return;
+        }
 
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        cleanUrl();
+        // Другая страница: запоминаем раздел и даём ссылке открыть главную
+        try { sessionStorage.setItem(STORAGE_KEY, id); } catch { /* хранилище недоступно */ }
     });
 
-    // Пришли по ссылке с якорем (например, с другой страницы): доводим до раздела и убираем якорь
-    const settleHash = () => {
-        const target = location.hash && findTarget(location.hash);
-        if (!target) return;
-        target.scrollIntoView({ behavior: 'instant', block: 'start' });
-        cleanUrl();
+    const openSection = () => {
+        let id = null;
+        try {
+            id = sessionStorage.getItem(STORAGE_KEY);
+            sessionStorage.removeItem(STORAGE_KEY);
+        } catch { /* хранилище недоступно */ }
+
+        // Старые ссылки и закладки с «#» тоже открываем, а якорь из адреса убираем
+        if (location.hash) {
+            id = location.hash.slice(1);
+            history.replaceState(history.state, '', location.pathname + location.search);
+        }
+
+        if (id) scrollToSection(id, 'instant');
     };
 
-    if (document.readyState === 'complete') settleHash();
-    else window.addEventListener('load', settleHash, { once: true });
+    if (document.readyState === 'complete') openSection();
+    else window.addEventListener('load', openSection, { once: true });
 
     // Форма обратной связи
     const contactForm = document.querySelector('.contact-form');

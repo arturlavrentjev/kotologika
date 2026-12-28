@@ -1,6 +1,9 @@
+import { notFoundUrl } from './routes.js';
 import { items, bodyHtml } from './solutions-data.js';
 
-const id = new URLSearchParams(location.search).get('id');
+const params = new URLSearchParams(location.search);
+// «id» оставлен для старых ссылок
+const id = params.get('solution') ?? params.get('id');
 const item = items.find(entry => entry.id === id);
 const $ = selector => document.querySelector(selector);
 
@@ -18,5 +21,5 @@ if (item) {
   $('#solution-body').innerHTML = bodyHtml(item);
   $('#solution-request').dataset.request = item.title;
 } else {
-  location.replace('404.html');
+  location.replace(notFoundUrl);
 }
