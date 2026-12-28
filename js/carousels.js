@@ -1,6 +1,6 @@
-import screenshot1 from '../assets/State=Screenshots 1.webp';
-import screenshot2 from '../assets/State=Screenshots 2.webp';
-import screenshot3 from '../assets/State=Screenshots 3.webp';
+import screenshot1 from '../assets/statescreenshots 1.png';
+import screenshot2 from '../assets/statescreenshots 2.png';
+import screenshot3 from '../assets/statescreenshots 3.png';
 
 (() => {
     'use strict';
@@ -85,16 +85,31 @@ import screenshot3 from '../assets/State=Screenshots 3.webp';
         [screenshot2, 'Обзор операций ERP Hub в ELMA365'],
         [screenshot3, 'Карточка заказа и таблица ревизий ELMA365']
     ];
-    const screenshot = document.querySelector('.elma-screenshot');
+    let screenshot = document.querySelector('.elma-screenshot');
     const pagination = [...document.querySelectorAll('.elma-pagination button')];
+    let screenshotRequest = 0;
 
-    function showScreenshot(index) {
+    // Заранее загружаем все экраны, чтобы переключение не ждало сеть
+    const preloaded = screenshotSlides.map(([src]) => Object.assign(new Image(), { src }));
+
+    async function showScreenshot(index) {
         const next = (index + screenshotSlides.length) % screenshotSlides.length;
-        screenshot.src = screenshotSlides[next][0];
-        screenshot.alt = screenshotSlides[next][1];
+        const request = ++screenshotRequest;
         pagination.forEach((paginationButton, paginationIndex) => {
             paginationButton.setAttribute('aria-pressed', String(paginationIndex === next));
         });
+
+        // Готовим новую картинку в стороне: старая видна, пока новая не декодирована
+        const image = screenshot.cloneNode();
+        image.loading = 'eager';
+        image.src = screenshotSlides[next][0];
+        image.alt = screenshotSlides[next][1];
+        await image.decode().catch(() => {});
+
+        // Пока грузили, могли выбрать другой слайд
+        if (request !== screenshotRequest) return;
+        screenshot.replaceWith(image);
+        screenshot = image;
     }
 
     pagination.forEach((button, index) => button.addEventListener('click', () => showScreenshot(index)));
