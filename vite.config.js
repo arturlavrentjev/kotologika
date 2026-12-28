@@ -9,6 +9,7 @@ import {
 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import webp from './vite-plugin-webp.js';
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
 const partialsRoot = resolve(projectRoot, 'src/partials');
@@ -167,6 +168,7 @@ export default defineConfig(({ mode }) => {
 
     plugins: [
       htmlPartials(),
+      webp(),
       modxPaths(isModx)
     ],
 

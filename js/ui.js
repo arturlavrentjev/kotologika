@@ -29,36 +29,47 @@
     matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
 
     // Плавная прокрутка по якорям без изменения URL
-    document.addEventListener('click', event => {
-        const link = event.target.closest('a[href^="#"]');
-
-        if (!link) return;
-
-        const targetId = link.getAttribute('href').slice(1);
-        if (!targetId) return;
-
-        let target;
-
+    const normalizePath = path => path.replace(/index\.html$/, '');
+    const cleanUrl = () => history.replaceState(history.state, '', location.pathname + location.search);
+    const findTarget = hash => {
         try {
-            target = document.getElementById(decodeURIComponent(targetId));
+            return document.getElementById(decodeURIComponent(hash.slice(1)));
         } catch {
-            return;
+            return null;
         }
+    };
 
+    // Слушаем на window: к этому моменту окно заявки уже могло отменить переход
+    window.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0
+            || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        const link = event.target.closest('a[href]');
+        if (!link || link.target === '_blank') return;
+
+        // Ловим и «#about», и «./#about», и «./index.html#about»
+        const url = new URL(link.href);
+        if (!url.hash || url.origin !== location.origin || url.search !== location.search
+            || normalizePath(url.pathname) !== normalizePath(location.pathname)) return;
+
+        const target = findTarget(url.hash);
         if (!target) return;
 
         event.preventDefault();
-
-        target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
-
-        // Закрываем мобильное меню
-        if (nav?.classList.contains('open')) {
-            setMenu(false);
-        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        cleanUrl();
     });
+
+    // Пришли по ссылке с якорем (например, с другой страницы): доводим до раздела и убираем якорь
+    const settleHash = () => {
+        const target = location.hash && findTarget(location.hash);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        cleanUrl();
+    };
+
+    if (document.readyState === 'complete') settleHash();
+    else window.addEventListener('load', settleHash, { once: true });
 
     // Форма обратной связи
     const contactForm = document.querySelector('.contact-form');
@@ -127,3 +138,15 @@
 document.querySelectorAll('[data-year]').forEach(el => {
     el.textContent = new Date().getFullYear();
 });
+
+// После загрузки страницы догружаем остальные картинки в фоне,
+// чтобы при прокрутке они уже были на месте. В режиме экономии трафика не трогаем
+const preloadImages = () => {
+    if (navigator.connection?.saveData) return;
+    document.querySelectorAll('img[loading="lazy"]').forEach(image => {
+        image.loading = 'eager';
+    });
+};
+
+if (document.readyState === 'complete') preloadImages();
+else window.addEventListener('load', preloadImages, { once: true });
